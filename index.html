@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="screen active" id="screen-passcode">
+      <div class="panel">
+        <p class="eyebrow">A little surprise is waiting</p>
+        <h1>For Someone Special</h1>
+        <p>Enter the secret code to begin</p>
+        <div class="code-dots" id="code-dots">○ ○ ○ ○</div>
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button data-key="clear">⌫</button><button data-key="0">0</button><button data-key="enter">↵</button>
+        </div>
+        <p class="hint" id="code-message">Demo passcode: 1234</p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-welcome">
+      <div class="panel">
+        <div class="sparkle">✦</div>
+        <p class="eyebrow">Today is all about you</p>
+        <h1>Happy Birthday,<br><span class="friend-name">Best Friend</span>!</h1>
+        <p>May your day be filled with laughter, love and beautiful memories.</p>
+        <button class="primary" data-next="screen-balloons">Let's Celebrate <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-balloons">
+      <div class="panel">
+        <p class="eyebrow">A tiny birthday game</p>
+        <h1>Pop the Balloons!</h1>
+        <p>Tap every balloon to reveal your surprise.</p>
+        <div class="balloons" id="balloons">
+          <button class="balloon pink" aria-label="Pop balloon">♥</button>
+          <button class="balloon blue" aria-label="Pop balloon">♥</button>
+          <button class="balloon yellow" aria-label="Pop balloon">♥</button>
+          <button class="balloon purple" aria-label="Pop balloon">♥</button>
+        </div>
+        <p class="hint" id="balloon-count">4 balloons left</p>
+        <button class="primary hidden" id="balloon-next" data-next="screen-wish">Continue →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-wish">
+      <div class="panel">
+        <p class="eyebrow">Make a wish</p>
+        <h1>One Special Wish</h1>
+        <p>Take a moment, make a wish, then tap the candle.</p>
+        <div class="cake">
+          <div class="candle" id="candle"><span class="flame"></span></div>
+          <div class="icing"></div><div class="cake-base"></div>
+        </div>
+        <p class="hint" id="wish-message">Tap the flame to make your wish come true.</p>
+        <button class="primary hidden" id="wish-next" data-next="screen-roses">Continue →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-roses">
+      <div class="panel">
+        <p class="eyebrow">A bouquet for you</p>
+        <h1>Sending You Love</h1>
+        <div class="bouquet">🌹 🌷 🌹<br>🌿 💐 🌿</div>
+        <p>Like these flowers, may your life keep blooming with happiness.</p>
+        <button class="primary" data-next="screen-letter">Read Your Letter →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-letter">
+      <div class="panel letter-panel">
+        <p class="eyebrow">A message from the heart</p>
+        <h1>Dear <span class="friend-name">Best Friend</span>,</h1>
+        <p id="letter-text">On your special day, I just want to remind you how much your friendship means. Thank you for all the laughs, memories and little moments that make life brighter. I hope this year brings you wonderful opportunities, good health and countless reasons to smile. Keep being your amazing self. Happy Birthday!</p>
+        <p class="signature">With love,<br><span class="sender-name">Your Friend</span></p>
+        <button class="primary" data-next="screen-gift">One Last Surprise →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-gift">
+      <div class="panel">
+        <p class="eyebrow">The final surprise</p>
+        <h1>A Gift For You</h1>
+        <button class="gift" id="gift-button" aria-label="Open gift">🎁</button>
+        <p id="gift-message">Tap the gift to open it!</p>
+        <button class="primary hidden" id="replay-button">Start Again ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="settings-toggle" id="settings-toggle" aria-label="Personalize website">⚙</button>
+  <aside class="settings" id="settings">
+    <button class="close-settings" id="close-settings">×</button>
+    <h2>Personalize</h2>
+    <label>Birthday person's name<input id="name-input" value="Best Friend"></label>
+    <label>Your name<input id="sender-input" value="Your Friend"></label>
+    <label>Passcode (4 digits)<input id="pass-input" value="1234" maxlength="4" inputmode="numeric"></label>
+    <label>Birthday letter<textarea id="letter-input" rows="5">On your special day, I just want to remind you how much your friendship means. Thank you for all the laughs, memories and little moments that make life brighter. I hope this year brings you wonderful opportunities, good health and countless reasons to smile. Keep being your amazing self. Happy Birthday!</textarea></label>
+    <button class="primary" id="save-settings">Save Changes</button>
+  </aside>
+  <div class="hearts" id="hearts"></div>
+  <script src="script.js"></script>
+</body>
+</html>
