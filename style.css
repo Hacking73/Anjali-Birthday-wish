@@ -1,0 +1,212 @@
+:root {
+  --pink-top: #f9b0ca;
+  --pink-bottom: #f5a2c1;
+  --hot-pink: #ed1680;
+  --text: #87304f;
+  --muted: #9a5270;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--pink-bottom);
+  color: var(--text);
+}
+
+.passcode-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--pink-top) 0%,
+    #f7a6c4 66%,
+    var(--pink-bottom) 100%
+  );
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 5px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+.lock-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 120px;
+  margin-top: 8.5vh;
+}
+
+.heart {
+  position: absolute;
+  color: var(--hot-pink);
+  font-size: 112px;
+  line-height: 1;
+  text-shadow: 0 8px 8px #b83c7560;
+  filter: drop-shadow(0 7px 7px #b43c6a55);
+}
+
+.key {
+  position: absolute;
+  top: 3px;
+  left: 74px;
+  font-size: 82px;
+  transform: rotate(28deg);
+  filter: drop-shadow(0 3px 3px #8b285b55);
+}
+
+.heading {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: clamp(17px, 4.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  text-align: center;
+}
+
+.passcode-boxes {
+  display: flex;
+  gap: 15px;
+  margin-top: 14px;
+}
+
+.passcode-boxes span {
+  display: block;
+  width: clamp(48px, 12vw, 65px);
+  height: 29px;
+  background: var(--hot-pink);
+  box-shadow: 0 2px 4px #b83c7540;
+  opacity: 0.42;
+}
+
+.subtitle {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+.small-heart {
+  position: absolute;
+  top: 43%;
+  left: 16%;
+  color: #ed6b9b;
+  font-size: 22px;
+  opacity: 0.65;
+}
+
+.divider-lines {
+  display: flex;
+  gap: 18px;
+  margin-top: 19px;
+}
+
+.divider-lines i {
+  display: block;
+  width: 35px;
+  height: 1px;
+  background: #c66f91;
+  opacity: 0.55;
+}
+
+.keypad {
+  position: absolute;
+  top: 55%;
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  gap: 14px 18px;
+  justify-content: center;
+}
+
+.keypad button {
+  width: 58px;
+  height: 34px;
+  border: 1px solid #fff8fc;
+  border-radius: 50%;
+  background: linear-gradient(#fff9fc, #fcecf3);
+  color: #8f3d60;
+  font-size: 19px;
+  font-weight: 500;
+  box-shadow: 0 3px 4px #a84c7040;
+  cursor: pointer;
+}
+
+.keypad button:active {
+  transform: scale(0.94);
+  background: #f8d7e5;
+}
+
+.empty-key {
+  visibility: hidden;
+}
+
+.status-message {
+  position: absolute;
+  bottom: 19%;
+  min-height: 16px;
+  margin: 0;
+  color: #9b496c;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.clouds {
+  position: absolute;
+  bottom: -12px;
+  left: -5%;
+  width: 110%;
+  height: 19%;
+  pointer-events: none;
+  opacity: 0.85;
+  background:
+    radial-gradient(ellipse at 8% 100%, #ffeaf2 0 34%, transparent 35%),
+    radial-gradient(ellipse at 27% 110%, #ffeaf2 0 38%, transparent 39%),
+    radial-gradient(ellipse at 51% 105%, #ffeaf2 0 34%, transparent 35%),
+    radial-gradient(ellipse at 78% 110%, #ffeaf2 0 39%, transparent 40%),
+    radial-gradient(ellipse at 98% 100%, #ffeaf2 0 34%, transparent 35%);
+}
+
+@media (min-width: 600px) {
+  .passcode-screen {
+    width: min(100vw, 430px);
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px #e98bab;
+  }
+
+  .lock-art {
+    margin-top: 7vh;
+  }
+
+  .keypad {
+    top: 54%;
+  }
+}
